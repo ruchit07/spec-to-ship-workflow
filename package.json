@@ -1,0 +1,31 @@
+{
+  "name": "spec-to-ship-workflow",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A complete, runnable walkthrough of shipping an AI feature the right way — spec → evals → implementation → CI → production. Runs offline with zero API keys.",
+  "type": "module",
+  "scripts": {
+    "dev": "tsx src/cli.ts",
+    "ask": "tsx src/cli.ts ask",
+    "build": "tsc",
+    "test": "vitest run",
+    "lint": "tsc --noEmit",
+    "evals:generate": "tsx src/run-evals.ts",
+    "evals:grade": "python3 -m pip show llm-eval-runner >/dev/null 2>&1 && llm-eval run evals/results.json --thresholds specs/support-qa/eval-criteria.json --suite support-qa || echo 'Install the grader: pip install llm-eval-runner'"
+  },
+  "keywords": ["ai", "llm", "rag", "evals", "spec-driven", "reference", "ai-engineering"],
+  "author": "Ruchit Suthar <https://ruchitsuthar.com>",
+  "license": "MIT",
+  "dependencies": {
+    "openai": "^4.67.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "^5.5.0",
+    "tsx": "^4.19.0",
+    "vitest": "^2.0.0"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
