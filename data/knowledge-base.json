@@ -1,0 +1,38 @@
+[
+  {
+    "id": "kb-001",
+    "title": "Resetting your password",
+    "source": "https://help.example.com/password-reset",
+    "content": "To reset your password, click the Forgot Password link on the login page. Enter your account email and we will send a reset link. The link expires after 30 minutes. If you do not receive the email, check your spam folder or contact support."
+  },
+  {
+    "id": "kb-002",
+    "title": "Billing cycles and invoices",
+    "source": "https://help.example.com/billing",
+    "content": "Subscriptions are billed monthly on the date you signed up. Invoices are available under Settings, then Billing. You can download a PDF invoice for any past charge. We accept credit cards and ACH transfers for annual plans."
+  },
+  {
+    "id": "kb-003",
+    "title": "Inviting team members",
+    "source": "https://help.example.com/team-invites",
+    "content": "Admins can invite team members from Settings, then Team. Enter the colleague's email and choose a role: Admin, Editor, or Viewer. Invited users receive an email and must accept within 7 days. There is no limit on the number of Viewer seats."
+  },
+  {
+    "id": "kb-004",
+    "title": "Exporting your data",
+    "source": "https://help.example.com/data-export",
+    "content": "You can export all of your data as JSON or CSV from Settings, then Data Export. Large exports are prepared in the background and emailed to you as a download link. Exports include all projects, comments, and attachments."
+  },
+  {
+    "id": "kb-005",
+    "title": "Two-factor authentication",
+    "source": "https://help.example.com/2fa",
+    "content": "Enable two-factor authentication under Settings, then Security. We support authenticator apps such as Google Authenticator and Authy. Save your backup codes in a safe place; they are the only way to regain access if you lose your device."
+  },
+  {
+    "id": "kb-006",
+    "title": "Cancelling your subscription",
+    "source": "https://help.example.com/cancel",
+    "content": "To cancel your subscription, go to Settings, then Billing, and click Cancel Plan. Your plan stays active until the end of the current billing period. After cancellation your data is retained for 90 days before deletion, so you can reactivate without losing anything."
+  }
+]
