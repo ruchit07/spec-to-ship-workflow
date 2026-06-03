@@ -1,0 +1,52 @@
+name: CI — spec to ship
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  schedule:
+    # Day 7: weekly eval-drift check — catches model/KB regressions with no code change
+    - cron: '0 9 * * 1'
+
+jobs:
+  test-and-eval:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install Node deps
+        run: npm ci
+
+      - name: Install the grader
+        run: pip install llm-eval-runner==1.0.0
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Unit tests
+        run: npm test
+
+      # The spec-first gate: generate answers, then grade them. CI fails if any
+      # metric drops below the thresholds in specs/support-qa/eval-criteria.json.
+      - name: Generate eval results (offline mock mode)
+        run: npm run evals:generate
+
+      - name: Grade with llm-eval-runner
+        run: llm-eval run evals/results.json --thresholds specs/support-qa/eval-criteria.json --suite support-qa --json-out eval-report.json
+
+      - name: Upload eval report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: eval-report
+          path: eval-report.json
