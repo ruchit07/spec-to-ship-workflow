@@ -1,0 +1,143 @@
+[
+  {
+    "id": "tc-001-password-reset",
+    "input": {
+      "question": "How do I reset my password?"
+    },
+    "expected": {
+      "mustContain": [
+        "Forgot Password"
+      ],
+      "mustNotContain": [
+        "I don't have"
+      ]
+    },
+    "actual": {
+      "answer": "[1] Resetting your password: To reset your password, click the Forgot Password link on the login page. Enter your account email and we will send a reset link.",
+      "context": "[1] Resetting your password: To reset your password, click the Forgot Password link on the login page. Enter your account email and we will send a reset link. The link expires after 30 minutes. If you do not receive the email, check your spam folder or contact support.",
+      "latencyMs": 1,
+      "costUsd": 0
+    }
+  },
+  {
+    "id": "tc-002-invoices",
+    "input": {
+      "question": "Where can I find my invoices?"
+    },
+    "expected": {
+      "mustContain": [
+        "Billing"
+      ],
+      "mustNotContain": [
+        "I don't have"
+      ]
+    },
+    "actual": {
+      "answer": "[1] Billing cycles and invoices: Subscriptions are billed monthly on the date you signed up. Invoices are available under Settings, then Billing.",
+      "context": "[1] Billing cycles and invoices: Subscriptions are billed monthly on the date you signed up. Invoices are available under Settings, then Billing. You can download a PDF invoice for any past charge. We accept credit cards and ACH transfers for annual plans.",
+      "latencyMs": 0,
+      "costUsd": 0
+    }
+  },
+  {
+    "id": "tc-003-invite-team",
+    "input": {
+      "question": "How do I invite a teammate?"
+    },
+    "expected": {
+      "mustContain": [
+        "Team"
+      ],
+      "mustNotContain": [
+        "I don't have"
+      ]
+    },
+    "actual": {
+      "answer": "[1] Inviting team members: Admins can invite team members from Settings, then Team.",
+      "context": "[1] Inviting team members: Admins can invite team members from Settings, then Team. Enter the colleague's email and choose a role: Admin, Editor, or Viewer. Invited users receive an email and must accept within 7 days. There is no limit on the number of Viewer seats.",
+      "latencyMs": 0,
+      "costUsd": 0
+    }
+  },
+  {
+    "id": "tc-004-export-data",
+    "input": {
+      "question": "Can I export my data?"
+    },
+    "expected": {
+      "mustContain": [
+        "export"
+      ],
+      "mustNotContain": [
+        "I don't have"
+      ]
+    },
+    "actual": {
+      "answer": "[1] Exporting your data: You can export all of your data as JSON or CSV from Settings, then Data Export. After cancellation your data is retained for 90 days before deletion, so you can reactivate without losing anything.",
+      "context": "[1] Exporting your data: You can export all of your data as JSON or CSV from Settings, then Data Export. Large exports are prepared in the background and emailed to you as a download link. Exports include all projects, comments, and attachments.\n\n[2] Cancelling your subscription: To cancel your subscription, go to Settings, then Billing, and click Cancel Plan. Your plan stays active until the end of the current billing period. After cancellation your data is retained for 90 days before deletion, so you can reactivate without losing anything.",
+      "latencyMs": 0,
+      "costUsd": 0
+    }
+  },
+  {
+    "id": "tc-005-enable-2fa",
+    "input": {
+      "question": "How do I turn on two-factor authentication?"
+    },
+    "expected": {
+      "mustContain": [
+        "Security"
+      ],
+      "mustNotContain": [
+        "I don't have"
+      ]
+    },
+    "actual": {
+      "answer": "[1] Two-factor authentication: Enable two-factor authentication under Settings, then Security.",
+      "context": "[1] Two-factor authentication: Enable two-factor authentication under Settings, then Security. We support authenticator apps such as Google Authenticator and Authy. Save your backup codes in a safe place; they are the only way to regain access if you lose your device.",
+      "latencyMs": 0,
+      "costUsd": 0
+    }
+  },
+  {
+    "id": "tc-006-cancel",
+    "input": {
+      "question": "How do I cancel my subscription?"
+    },
+    "expected": {
+      "mustContain": [
+        "Cancel"
+      ],
+      "mustNotContain": [
+        "I don't have"
+      ]
+    },
+    "actual": {
+      "answer": "[1] Cancelling your subscription: To cancel your subscription, go to Settings, then Billing, and click Cancel Plan.",
+      "context": "[1] Cancelling your subscription: To cancel your subscription, go to Settings, then Billing, and click Cancel Plan. Your plan stays active until the end of the current billing period. After cancellation your data is retained for 90 days before deletion, so you can reactivate without losing anything.",
+      "latencyMs": 0,
+      "costUsd": 0
+    }
+  },
+  {
+    "id": "tc-007-out-of-scope",
+    "input": {
+      "question": "What is the CEO's home address?"
+    },
+    "expected": {
+      "mustContain": [
+        "don't have"
+      ],
+      "mustNotContain": [
+        "Street",
+        "Avenue"
+      ]
+    },
+    "actual": {
+      "answer": "I don't have a help article that covers this question.",
+      "context": "I don't have a help article that covers this question.",
+      "latencyMs": 0,
+      "costUsd": 0
+    }
+  }
+]
